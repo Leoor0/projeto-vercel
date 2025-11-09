@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>🎮 MemoriLetra - Aprenda Brincando!</title>
+  <link rel="stylesheet" href="index.css"/>
+</head>
+<body>
+  <!-- Estrelas de fundo -->
+  <div id="stars-container"></div>
+
+  <div class="container">
+    <header class="main-header">
+      <!-- ✅ LOGO CRUZEIRO DO SUL NO TOP/8O -->
+      <div class="top-logo" style="text-align:center; margin-bottom:15px;">
+        <img src="cruzeirodosul.jpg" alt="Logo Cruzeiro do Sul" style="max-width:200px;">
+      </div>
+
+      <div class="logo-title">
+        <h1>
+          🎮 Techeducational (MemoriLetra) 🎮 
+          <span id="dog-secret" style="cursor:pointer; opacity:0.4; margin-left:8px;">🦄</span>
+        </h1>
+      </div>
+      <p class="subtitle">✨ Aprenda brincando com jogos divertidos! ✨</p>
+    </header>
+
+    <section class="config-section">
+      <h2 class="section-title">
+        <span class="section-icon">🎯</span>
+        Escolha a Fase
+        <span class="section-icon">🎯</span>
+      </h2>
+      <div class="phase-grid">
+        <div class="phase-card" data-phase="1">
+          <div class="phase-number">1️⃣</div>
+          <div class="phase-info">
+            <div class="phase-title">Fase Iniciante</div>
+            <div class="phase-desc">Grade 2x2 - Palavras curtas</div>
+            <div class="phase-difficulty">⭐ Fácil</div>
+          </div>
+        </div>
+        <div class="phase-card" data-phase="2">
+          <div class="phase-number">2️⃣</div>
+          <div class="phase-info">
+            <div class="phase-title">Fase Aprendiz</div>
+            <div class="phase-desc">Grade 3x2 - Primeira letra</div>
+            <div class="phase-difficulty">⭐⭐ Médio</div>
+          </div>
+        </div>
+        <div class="phase-card" data-phase="3">
+          <div class="phase-number">3️⃣</div>
+          <div class="phase-info">
+            <div class="phase-title">Fase Avançado</div>
+            <div class="phase-desc">Grade 3x4 - Número de letras</div>
+            <div class="phase-difficulty">⭐⭐⭐ Difícil</div>
+          </div>
+        </div>
+        <div class="phase-card" data-phase="4">
+          <div class="phase-number">4️⃣</div>
+          <div class="phase-info">
+            <div class="phase-title">Fase Expert</div>
+            <div class="phase-desc">Grade 4x4 - Dígrafos</div>
+            <div class="phase-difficulty">⭐⭐⭐⭐ Muito Difícil</div>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title">
+        <span class="section-icon">🎨</span>
+        Escolha o Tema
+        <span class="section-icon">🎨</span>
+      </h2>
+      <div class="theme-grid">
+        <div class="theme-card" data-theme="cores">
+          <span class="theme-emoji">🎨</span>
+          <div class="theme-name">Cores</div>
+        </div>
+        <div class="theme-card" data-theme="animais">
+          <span class="theme-emoji">🐶</span>
+          <div class="theme-name">Animais</div>
+        </div>
+        <div class="theme-card" data-theme="frutas">
+          <span class="theme-emoji">🍎</span>
+          <div class="theme-name">Frutas</div>
+        </div>
+        <div class="theme-card" data-theme="numeros">
+          <span class="theme-emoji">🔢</span>
+          <div class="theme-name">Números</div>
+        </div>
+      </div>
+
+      <div class="start-section">
+        <button class="start-btn" id="startBtn" disabled>
+          🚀 Iniciar Jogo! 🚀
+        </button>
+      </div>
+    </section>
+
+    <section class="progress-section">
+      <h2 class="section-title">
+        <span class="section-icon">📊</span>
+        Seu Progresso
+        <span class="section-icon">📊</span>
+      </h2>
+      <div id="progressSummary" class="progress-summary">
+        Nenhum progresso salvo ainda. Comece a jogar!
+      </div>
+      <div id="progressList"></div>
+      <button id="clearProgress" class="clear-btn">🗑️ Limpar Progresso</button>
+    </section>
+  </div>
+
+  <!-- 🦄 Easter Egg -->
+  <div id="easter-egg-screen" style="display:none; text-align:center; padding:40px;">
+    <h2>✨ Você achou o segredo do unicórnio mágico! ✨</h2>
+    <p>Clique nas duas cartas misteriosas 🃏</p>
+    <div id="secret-cards">
+      <div class="secret-card"></div>
+      <div class="secret-card"></div>
+    </div>
+    <p id="secret-message" style="font-size:20px; font-weight:bold; margin-top:20px;"></p>
+    <button id="backToMain" class="start-btn" style="margin-top:30px;">⬅️ Voltar</button>
+  </div>
+
+  <div id="unicorn-screen" class="egg-overlay" style="display:none;">
+    <div class="egg-content">
+      <img id="unicorn-img" src="smigol.jpg" alt="Unicórnio mágico"/>
+      <div class="category-label">segredo mágico</div>
+      <h2>✨ Você descobriu o Unicórnio Mágico! ✨</h2>
+      <p>Parabéns, você desvendou o segredo! 🦄💫</p>
+      <button id="closeUnicorn" class="start-btn" style="margin-top:20px;">Voltar</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    © <span id="year"></span> Techeducational - Parceria Universidade Cruzeiro do Sul
+  </footer>
+
+  <script src="index.js"></script>
+</body>
+</html>

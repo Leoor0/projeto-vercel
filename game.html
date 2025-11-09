@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>🎮 MemoriLetra - Diversão!</title>
+  <link rel="stylesheet" href="game.css"/>
+</head>
+<body>
+  <div id="stars-container"></div>
+
+  <div class="container">
+    <header class="game-header">
+      <div class="stat-box">
+        <span class="stat-label">🎮 Fase</span>
+        <span class="stat-value" id="faseLabel">1</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">🎨 Tema</span>
+        <span class="stat-value" id="temaLabel">animais</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">⭐ Estrelas</span>
+        <span class="stat-value" id="stars">0</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">⏰ Tempo</span>
+        <span class="stat-value" id="timer">05:00</span>
+      </div>
+
+      <div class="action-buttons">
+        <!-- 👇 novo botão de voltar para o menu -->
+        <button id="backBtn" class="fun-btn">⬅️ Menu</button>
+
+        <button id="speakBtn" class="fun-btn">🔊 Ouvir</button>
+      </div>
+    </header>
+
+    <div class="board-container">
+      <div id="board"></div>
+    </div>
+  </div>
+
+  <div id="backdrop" hidden></div>
+  <div id="modal" class="modal" aria-hidden="true" hidden>
+    <div class="modal-content">
+      <div class="modal-preview">
+        <div id="previewEmoji" class="preview-emoji">❓</div>
+        <!-- rótulo fica oculto no JS para não “dar a resposta” -->
+        <div id="previewLabel" class="preview-label"></div>
+      </div>
+      <div class="modal-form">
+        <h3>🎯 Digite o nome!</h3>
+        <p id="hint"></p>
+        <input id="answer" type="text" class="modal-input" placeholder="✏️ Escreva aqui..."/>
+        <div class="modal-actions">
+          <button id="confirmBtn" class="modal-btn modal-btn-confirm">✅ Confirmar</button>
+          <button id="cancelBtn" class="modal-btn modal-btn-skip">⏭️ Pular</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
